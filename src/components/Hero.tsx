@@ -27,7 +27,7 @@ export default function Hero() {
         taaki text saaf padha jaye; right side photo clear dikhegi.
       */}
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-bg/70 via-bg/25 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-bg/55 via-bg/15 to-transparent"
         aria-hidden="true"
       />
 

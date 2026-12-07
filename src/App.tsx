@@ -56,10 +56,11 @@ export default function App() {
           src="/hero-banner.jpg"
           alt=""
           fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover object-[72%_center] opacity-90"
+          className="absolute inset-0 h-full w-full object-cover object-[68%_center] opacity-100"
+          style={{ filter: 'brightness(1.15) saturate(1.1)' }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-bg/80 via-bg/55 to-bg/30" />
-        <div className="absolute inset-0 bg-gradient-to-b from-bg/50 via-transparent to-bg/70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-bg/75 via-bg/40 to-bg/5" />
+        <div className="absolute inset-0 bg-gradient-to-b from-bg/40 via-transparent to-bg/50" />
       </div>
 
       <div className="relative z-10">
