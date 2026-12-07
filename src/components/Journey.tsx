@@ -5,10 +5,12 @@ export default function Journey() {
   return (
     <section id="journey" className="scroll-mt-24 border-t border-border/60">
       <div className="mx-auto w-full max-w-[1100px] px-5 py-16 sm:px-6 lg:py-20">
-        <p className="font-mono text-sm text-accent">[04]</p>
-        <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
-          Journey
-        </h2>
+        <AnimatedContent trigger="scroll" distance={16} duration={0.5} threshold={0.4}>
+          <p className="font-mono text-sm text-accent">[04]</p>
+          <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
+            Journey
+          </h2>
+        </AnimatedContent>
 
         <ol className="mt-10 space-y-0">
           {journey.map((item, index) => (

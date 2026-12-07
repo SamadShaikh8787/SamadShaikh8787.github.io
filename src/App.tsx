@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Loader from './components/Loader'
 import Navbar from './components/Navbar'
 import SocialRail from './components/SocialRail'
@@ -14,6 +14,7 @@ import { profile } from './data/profile'
 const LOADER_SEEN_KEY = 'samad-portfolio-loader-seen'
 
 export default function App() {
+  const progressRef = useRef<HTMLDivElement>(null)
   const [loading, setLoading] = useState<boolean>(() => {
     try {
       return sessionStorage.getItem(LOADER_SEEN_KEY) !== '1'
@@ -35,6 +36,25 @@ export default function App() {
     document.body.style.overflow = loading ? 'hidden' : ''
     return () => {
       document.body.style.overflow = ''
+    }
+  }, [loading])
+
+  // Scroll progress bar (upar wali patli green line) — scroll ke saath badhti hai
+  useEffect(() => {
+    if (loading) return undefined
+    const onScroll = () => {
+      const el = progressRef.current
+      if (!el) return
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      const progress = max > 0 ? window.scrollY / max : 0
+      el.style.transform = `scaleX(${progress})`
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
     }
   }, [loading])
 
@@ -62,6 +82,13 @@ export default function App() {
         <div className="absolute inset-0 bg-gradient-to-r from-bg/75 via-bg/40 to-bg/5" />
         <div className="absolute inset-0 bg-gradient-to-b from-bg/40 via-transparent to-bg/50" />
       </div>
+
+      <div
+        ref={progressRef}
+        aria-hidden="true"
+        className="fixed left-0 top-0 z-[70] h-[3px] w-full origin-left bg-accent"
+        style={{ transform: 'scaleX(0)' }}
+      />
 
       <div className="relative z-10">
         <a

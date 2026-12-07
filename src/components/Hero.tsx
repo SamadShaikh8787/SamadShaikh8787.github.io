@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
+import DecryptedText from './react-bits/DecryptedText'
 import RotatingText from './react-bits/RotatingText'
-import SplitText from './react-bits/SplitText'
 import { profile } from '../data/profile'
 
 function usePrefersReducedMotion() {
@@ -39,16 +39,18 @@ export default function Hero() {
             {profile.name}
           </h1>
         ) : (
-          <SplitText
-            text={profile.name}
-            tag="h1"
-            className="mt-3 font-display text-5xl font-bold leading-[1.05] text-ink sm:text-7xl"
-            splitType="words"
-            textAlign="left"
-            trigger="load"
-            delay={60}
-            duration={0.7}
-          />
+          <h1 className="mt-3 font-display text-5xl font-bold leading-[1.05] text-ink sm:text-7xl">
+            <DecryptedText
+              text={profile.name}
+              animateOn="inViewHover"
+              revealDirection="start"
+              sequential
+              speed={45}
+              maxIterations={14}
+              scrambleColor="#3DDC97"
+              encryptedClassName="text-accent/70"
+            />
+          </h1>
         )}
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -74,13 +76,13 @@ export default function Hero() {
         <div className="mt-8 flex flex-wrap gap-3">
           <a
             href="#work"
-            className="rounded-xl bg-accent px-6 py-3 font-semibold text-bg transition hover:brightness-110"
+            className="rounded-xl bg-accent px-6 py-3 font-semibold text-bg transition hover:-translate-y-0.5 hover:brightness-110"
           >
             View Projects
           </a>
           <a
             href="#contact"
-            className="rounded-xl border border-border bg-surface px-6 py-3 font-semibold text-ink transition hover:border-accent/60"
+            className="rounded-xl border border-border bg-surface px-6 py-3 font-semibold text-ink transition hover:-translate-y-0.5 hover:border-accent/60"
           >
             Get in Touch
           </a>

@@ -1,3 +1,4 @@
+import AnimatedContent from './react-bits/AnimatedContent'
 import ScrollReveal from './react-bits/ScrollReveal'
 import { profile } from '../data/profile'
 
@@ -15,10 +16,12 @@ export default function About() {
   return (
     <section id="about" className="scroll-mt-24">
       <div className="mx-auto w-full max-w-[1100px] px-5 py-16 sm:px-6 lg:py-20">
-        <p className="font-mono text-sm text-accent">[01]</p>
-        <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
-          About
-        </h2>
+        <AnimatedContent trigger="scroll" distance={16} duration={0.5} threshold={0.4}>
+          <p className="font-mono text-sm text-accent">[01]</p>
+          <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
+            About
+          </h2>
+        </AnimatedContent>
 
         <ScrollReveal
           enableBlur={false}

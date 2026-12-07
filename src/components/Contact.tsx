@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import AnimatedContent from './react-bits/AnimatedContent'
 import ClickSpark from './react-bits/ClickSpark'
 import { profile, terminalCommands, terminalResponses } from '../data/profile'
 
@@ -73,10 +74,12 @@ export default function Contact() {
   return (
     <section id="contact" className="scroll-mt-24 border-t border-border/60">
       <div className="mx-auto w-full max-w-[1100px] px-5 py-16 sm:px-6 lg:py-20">
-        <p className="font-mono text-sm text-accent">[05]</p>
-        <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
-          Contact
-        </h2>
+        <AnimatedContent trigger="scroll" distance={16} duration={0.5} threshold={0.4}>
+          <p className="font-mono text-sm text-accent">[05]</p>
+          <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
+            Contact
+          </h2>
+        </AnimatedContent>
         <p className="mt-3 max-w-xl text-muted">
           Open to fresher security roles — type a command below, tap one, or use
           the direct links.
@@ -118,6 +121,9 @@ export default function Contact() {
                   </p>
                 ))
               )}
+              <p aria-hidden="true" className="text-accent">
+                <span className="terminal-cursor">▍</span>
+              </p>
             </div>
 
             <form

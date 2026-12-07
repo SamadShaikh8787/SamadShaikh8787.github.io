@@ -62,10 +62,12 @@ export default function Skills() {
   return (
     <section id="skills" className="scroll-mt-24 border-t border-border/60">
       <div className="mx-auto w-full max-w-[1100px] px-5 py-16 sm:px-6 lg:py-20">
-        <p className="font-mono text-sm text-accent">[02]</p>
-        <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
-          Capabilities
-        </h2>
+        <AnimatedContent trigger="scroll" distance={16} duration={0.5} threshold={0.4}>
+          <p className="font-mono text-sm text-accent">[02]</p>
+          <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
+            Capabilities
+          </h2>
+        </AnimatedContent>
 
         <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
           {capabilities.map((title, index) => (

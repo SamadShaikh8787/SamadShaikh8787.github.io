@@ -20,9 +20,9 @@ function ProjectCard({
         aria-expanded={expanded}
         aria-controls={panelId}
         onClick={() => setExpanded((value) => !value)}
-        className="cover-grid block w-full bg-[#0B1018] px-6 py-8 text-left transition hover:bg-[#0D1420] sm:px-8"
+        className="group cover-grid block w-full bg-[#0B1018] px-6 py-8 text-left transition hover:bg-[#0D1420] sm:px-8"
       >
-        <span className="cover-number font-display text-6xl font-bold leading-none sm:text-7xl">
+        <span className="cover-number block font-display text-6xl font-bold leading-none transition-transform duration-300 group-hover:-translate-y-1 sm:text-7xl">
           {number}
         </span>
         <span className="mt-5 block font-display text-2xl font-semibold leading-tight sm:text-3xl">
@@ -50,10 +50,12 @@ export default function Projects() {
   return (
     <section id="work" className="scroll-mt-24 border-t border-border/60">
       <div className="mx-auto w-full max-w-[1100px] px-5 py-16 sm:px-6 lg:py-20">
-        <p className="font-mono text-sm text-accent">[03]</p>
-        <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
-          My Work
-        </h2>
+        <AnimatedContent trigger="scroll" distance={16} duration={0.5} threshold={0.4}>
+          <p className="font-mono text-sm text-accent">[03]</p>
+          <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
+            My Work
+          </h2>
+        </AnimatedContent>
 
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {projects.map((project, index) => (
