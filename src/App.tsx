@@ -43,33 +43,53 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-bg font-body text-ink antialiased">
-      <a
-        href="#about"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-bg"
-      >
-        Skip to content
-      </a>
-      <Navbar />
-      <SocialRail />
-      <main>
-        <Hero />
-        <ToolsStrip />
-        <About />
-        <Skills />
-        <Projects />
-        <Journey />
-        <Contact />
-      </main>
-      <footer className="border-t border-border/60">
-        <div className="mx-auto flex w-full max-w-[1100px] flex-wrap items-center justify-between gap-2 px-5 py-6 font-mono text-xs text-muted sm:px-6">
-          <span>
-            Designed &amp; built by {profile.name} · ©{' '}
-            {new Date().getFullYear()}
-          </span>
-          <span>{profile.headline}</span>
-        </div>
-      </footer>
+    <div className="relative min-h-screen font-body text-ink antialiased">
+      {/*
+        FIXED background photo (public/hero-banner.jpg):
+        - position: fixed hai, isliye scroll karne par photo move nahi hoti,
+          sirf upar ka content scroll hota hai.
+        - Opacity zyada rakhi hai taaki photo saaf dikhe; upar halka dark
+          gradient hai taaki text padhne me aasan rahe.
+      */}
+      <div className="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
+        <img
+          src="/hero-banner.jpg"
+          alt=""
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover object-[72%_center] opacity-90"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-bg/80 via-bg/55 to-bg/30" />
+        <div className="absolute inset-0 bg-gradient-to-b from-bg/50 via-transparent to-bg/70" />
+      </div>
+
+      <div className="relative z-10">
+        <a
+          href="#about"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-bg"
+        >
+          Skip to content
+        </a>
+        <Navbar />
+        <SocialRail />
+        <main>
+          <Hero />
+          <ToolsStrip />
+          <About />
+          <Skills />
+          <Projects />
+          <Journey />
+          <Contact />
+        </main>
+        <footer className="border-t border-border/60">
+          <div className="mx-auto flex w-full max-w-[1100px] flex-wrap items-center justify-between gap-2 px-5 py-6 font-mono text-xs text-muted sm:px-6">
+            <span>
+              Designed &amp; built by {profile.name} · ©{' '}
+              {new Date().getFullYear()}
+            </span>
+            <span>{profile.headline}</span>
+          </div>
+        </footer>
+      </div>
     </div>
   )
 }

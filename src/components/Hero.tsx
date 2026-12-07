@@ -21,31 +21,13 @@ export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden">
       {/*
-        Hero background photo (public/hero-banner.jpg).
-        Mask + gradient overlay se left side (text ke peeche) photo halki/faded
-        rehti hai, aur right side khali jagah me photo saaf dikhti hai.
+        Photo (public/hero-banner.jpg) ab poore page ka FIXED background hai —
+        App.tsx me fixed layer lagi hai, isliye scroll karne par photo move
+        nahi hoti. Yahan sirf hero text ke peeche halka dark gradient hai
+        taaki text saaf padha jaye; right side photo clear dikhegi.
       */}
-      <img
-        src="/hero-banner.jpg"
-        alt=""
-        aria-hidden="true"
-        fetchPriority="high"
-        className="absolute inset-0 h-full w-full object-cover object-[74%_center]"
-        style={{
-          WebkitMaskImage:
-            'linear-gradient(to right, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0.22) 42%, #000 72%)',
-          maskImage:
-            'linear-gradient(to right, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0.22) 42%, #000 72%)',
-        }}
-      />
-      {/* Left-to-right overlay: text wali side dark (readable), right side transparent */}
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-bg via-bg/80 to-bg/10"
-        aria-hidden="true"
-      />
-      {/* Top/bottom fade taaki background section me smoothly merge ho */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-bg/70 via-transparent to-bg"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-bg/70 via-bg/25 to-transparent"
         aria-hidden="true"
       />
 
