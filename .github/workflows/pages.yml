@@ -27,10 +27,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          VITE_MEASUREMENT_ID: ${{ vars.VITE_MEASUREMENT_ID }}
       - name: Build recruiter resources
         run: |
           python3 -m venv /tmp/profile-env
-          /tmp/profile-env/bin/pip install reportlab==4.4.3 qrcode==8.2 imageio-ffmpeg==0.6.0
+          /tmp/profile-env/bin/pip install pypdf==5.9.0 reportlab==4.4.3 qrcode==8.2 imageio-ffmpeg==0.6.0
           /tmp/profile-env/bin/python build_profiles.py
       - name: Refresh public TryHackMe stats and featured rooms
         run: |

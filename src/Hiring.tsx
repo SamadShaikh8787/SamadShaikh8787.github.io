@@ -9,9 +9,24 @@ const link='text-accent hover:underline'
 export default function Hiring(){
  const [tech,setTech]=useState(location.hash==='#technical')
  const [feed,setFeed]=useState<Feed>()
+ const id=(import.meta as ImportMeta & {env:Record<string,string>}).env.VITE_MEASUREMENT_ID
+ const [choice,choose]=useState(false)
  const [draft,setDraft]=useState('')
  useEffect(()=>{fetch('/activity.json').then(r=>r.json()).then(setFeed).catch(()=>{})},[])
  return <section id="evidence" className="mx-auto max-w-[1100px] scroll-mt-24 px-5 pb-12 sm:px-6">
+   {typeof id==='string' && /^G-[A-Z0-9]+$/.test(id) && !choice && <div className={box+' mb-4 text-sm'}>Allow Google Analytics to measure this page view and résumé clicks?
+    <button className="ml-4 text-accent" onClick={()=>{
+       choose(true)
+       const script=document.createElement('script')
+       script.src='https://www.googletagmanager.com/gtag/js?id='+id
+       const w=window as Window & {dataLayer?:unknown[]}
+       const queue=w.dataLayer??=[]
+       function track(...args:unknown[]){void args;queue.push(arguments)}
+       track('js',new Date())
+       track('config',id,{page_location:location.origin+location.pathname,allow_google_signals:false})
+       document.querySelector('[data-resume]')?.addEventListener('click',()=>track('event','resume_click',{role}))
+       document.head.append(script)
+    }}>Allow once</button><button className="ml-4" onClick={()=>choose(true)}>Decline</button></div>}
    <div id="technical" className="mb-6 flex flex-wrap items-center justify-between gap-4">
     <h2 className="font-display text-3xl font-semibold">Skills in practice</h2>
     <div className="flex rounded-full border border-border bg-surface p-1">{['Recruiter','Technical'].map((label,i)=><button key={label} type="button" aria-pressed={tech===!!i} onClick={()=>setTech(!!i)} className={'rounded-full px-4 py-2 text-sm '+(tech===!!i?'bg-accent text-bg':'text-muted')}>{label}</button>)}</div>

@@ -3,6 +3,7 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.utils import simpleSplit
 from reportlab.lib.colors import HexColor
 from PIL import Image,ImageDraw,ImageFont
+from pypdf import PdfReader
 import qrcode, imageio_ffmpeg
 P=pathlib.Path
 out=P('dist')
@@ -73,6 +74,11 @@ for key,r in roles.items():
         print(file,y)
         assert y>24
         c.save()
+        pdf=PdfReader(str(file)+'.pdf')
+        assert len(pdf.pages)==1
+        body=pdf.pages[0].extract_text()
+        assert name in body and email in body and linkedin in body
+        assert not re.search(r'\\d{10}|CCSE0|MCCE2',body)
 def get(url):
     return urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'SamadPortfolio'}),timeout=12).read().decode()
 user='SamadShaikh8787'

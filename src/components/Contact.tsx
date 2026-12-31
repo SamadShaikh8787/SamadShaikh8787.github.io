@@ -81,7 +81,7 @@ export default function Contact() {
           </h2>
         </AnimatedContent>
         <p className="mt-3 max-w-xl text-muted">
-          Open to fresher security roles — type a command below, tap one, or use
+          Open to entry-level IT support and security roles — type a command below, tap one, or use
           the direct links.
         </p>
 
