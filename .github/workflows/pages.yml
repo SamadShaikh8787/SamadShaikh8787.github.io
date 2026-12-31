@@ -33,13 +33,22 @@ jobs:
           import json, re, html, urllib.request, pathlib
           base = 'https://tryhackme.com'
           def read(path):
-              with urllib.request.urlopen(base + path, timeout=15) as response:
+              req = urllib.request.Request(base + path, headers={'User-Agent':'SamadPortfolio/1.0 (+https://samadshaikh8787.github.io/)', 'Accept':'application/json' if path.startswith('/api/') else 'text/html'})
+              with urllib.request.urlopen(req, timeout=15) as response:
                   return response.read().decode()
+          file = pathlib.Path('dist/tryhackme.json')
+          previous = {}
+          try:
+              with urllib.request.urlopen('https://samadshaikh8787.github.io/tryhackme.json', timeout=10) as res:
+                  previous = json.load(res)
+          except Exception: pass
           try:
               d = json.loads(read('/api/v2/public-profile?username=TheWhiteHunter'))['data']
               assert d['username'] == 'TheWhiteHunter' and not d['isPrivateProfile']
               out = {k:d[k] for k in ['completedRoomsNumber','rank','badgesNumber','streak']}
               out['updated'] = __import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat()
+              if previous.get('rooms'): out['rooms'] = previous['rooms']
+              print('Completed rooms:',out['completedRoomsNumber'])
               try:
                   page = read('/p/TheWhiteHunter')
                   rooms = {}
@@ -48,8 +57,11 @@ jobs:
                       if title and len(title)<100: rooms[code] = title
                   if rooms: out['rooms'] = list(rooms.items())[:6]
               except Exception as e: print('::warning::Room list unavailable',e)
-              pathlib.Path('dist/tryhackme.json').write_text(json.dumps(out))
-          except Exception as e: print('::warning::Using profile fallback',e)
+              print('Public rooms:',out.get('rooms', []))
+          except Exception as e:
+              print('::warning::Using profile fallback',e)
+              out = previous or dict(completedRoomsNumber=13,rank='Top 35%',badgesNumber=2,streak=1,updated='2026-12-31T05:44:00Z')
+          file.write_text(json.dumps(out))
           PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
