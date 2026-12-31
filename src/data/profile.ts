@@ -15,7 +15,6 @@ export const profile = {
   roles: ['Cybersecurity Fresher', 'VAPT Learner', 'SOC Aspirant'],
   tagline: 'I learn how systems break, so I can help protect them.',
   heroStats: [
-    { value: '4', label: 'Lab Machines' },
     { value: 'NSE 1-2', label: 'Fortinet' },
     { value: 'CCSE', label: 'Completed' },
     { value: 'Open', label: 'To Work' },
