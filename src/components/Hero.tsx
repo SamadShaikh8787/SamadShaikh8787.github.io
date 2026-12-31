@@ -15,7 +15,39 @@ function usePrefersReducedMotion() {
   return reduced
 }
 
+const featured = [['mrrobot','Mr Robot CTF'], ['dvwa','DVWA'], ['redteamfundamentals','Red Team Fundamentals']]
+
 export default function Hero() {
+  const [stats, setStats] = useState({
+    completedRoomsNumber: 13, rank: 'Top 35%', badgesNumber: 2, streak: 1,
+    updated: '2026-12-31', rooms: featured,
+  })
+  useEffect(() => {
+    const controller = new AbortController()
+    async function refresh() {
+      for (const url of ['/tryhackme.json', 'https://tryhackme.com/api/v2/public-profile?username=TheWhiteHunter']) {
+        try {
+          const res = await fetch(url, { signal: controller.signal, credentials: 'omit', cache: 'no-cache' })
+          if (!res.ok) continue
+          const json = await res.json()
+          const d = json.data ?? json
+          if (json.data && (d.username !== 'TheWhiteHunter' || d.isPrivateProfile)) continue
+          if (![d.completedRoomsNumber,d.badgesNumber,d.streak].every(n => Number.isInteger(n) && n >= 0) || typeof d.rank !== 'string') continue
+          const updated = json.data ? new Date().toISOString() : d.updated
+          if (!Number.isFinite(Date.parse(updated))) continue
+          setStats(old => ({
+            completedRoomsNumber: d.completedRoomsNumber, rank: d.rank,
+            badgesNumber: d.badgesNumber, streak: d.streak, updated,
+            rooms: Array.isArray(d.rooms) && d.rooms.length && d.rooms.every((r: unknown) =>
+              Array.isArray(r) && /^[\w-]+$/.test(r[0]) && typeof r[1] === 'string') ? d.rooms : old.rooms,
+          }))
+          if (Date.now() - Date.parse(updated) < 7 * 3600000) break
+        } catch { if (controller.signal.aborted) return }
+      }
+    }
+    void refresh()
+    return () => controller.abort()
+  }, [])
   const reduced = usePrefersReducedMotion()
 
   return (
@@ -89,7 +121,7 @@ export default function Hero() {
         </div>
 
         <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border lg:grid-cols-4">
-          {profile.heroStats.map((stat) => (
+          {[{value: stats.completedRoomsNumber, label: 'TryHackMe rooms completed'}, ...profile.heroStats].map((stat) => (
             <div key={stat.label} className="bg-surface px-5 py-5">
               <dd className="font-display text-2xl font-bold text-accent sm:text-3xl">
                 {stat.value}
@@ -100,6 +132,30 @@ export default function Hero() {
             </div>
           ))}
         </dl>
+        <div className="mt-4 rounded-2xl border border-border bg-surface p-5 text-sm text-ink">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <a href={profile.links.tryhackme} className="font-semibold text-accent hover:underline">
+              TryHackMe · TheWhiteHunter ↗
+            </a>
+            <span className="font-mono text-xs text-muted">Stats as of {stats.updated.slice(0,10)} UTC</span>
+          </div>
+          <div className="my-4 flex flex-wrap gap-x-6 gap-y-2">
+            <span>Rank · {stats.rank}</span>
+            <span>Badges · {stats.badgesNumber}</span>
+            <span>Current streak · {stats.streak} {stats.streak === 1 ? 'day' : 'days'}</span>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <span className="text-muted">Featured rooms</span>
+            {stats.rooms.map(([code,title]) => (
+              <a key={code} className="text-accent hover:underline" href={'https://tryhackme.com/room/' + code}>{title} ↗</a>
+            ))}
+          </div>
+          <a href={profile.links.tryhackme}>
+            <img loading="lazy" className="mt-4 max-w-full" alt="TheWhiteHunter on TryHackMe"
+              src="https://tryhackme-badges.s3.amazonaws.com/TheWhiteHunter.png"
+              onError={event => { event.currentTarget.hidden = true }} />
+          </a>
+        </div>
 
         <p className="mt-4 font-mono text-xs text-muted">
           {profile.headline} · {profile.location}
