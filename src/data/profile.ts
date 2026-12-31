@@ -1,8 +1,13 @@
+import roles from '../roles.json'
+const slug = location.pathname.split('/')[1]
+export const role = Object.prototype.hasOwnProperty.call(roles,slug) ? slug as keyof typeof roles : 'overview'
+export const focus = roles[role]
+export { roles }
 export const profile = {
-  name: 'Samad Shaikh',
+  name: 'Samad Matin Shaikh',
   initials: 'SS',
   logo: 'Samad.sec',
-  headline: 'Cybersecurity Fresher | Ethical Hacking · VAPT · SOC',
+  headline: focus[0] + ' | Entry level',
   location: 'Maharashtra, India',
   email: 'freelancbysamad@gmail.com',
   links: {
@@ -11,13 +16,13 @@ export const profile = {
     tryhackme: 'https://tryhackme.com/p/TheWhiteHunter',
   },
   about:
-    'I am a cybersecurity fresher from Maharashtra, India. I completed the Certified Cyber Security Expert course in April 2026 and practise on TryHackMe, CTF platforms and PortSwigger labs. I also have a web designing diploma, so I understand how websites are built. I am looking for an entry-level security role.',
-  roles: ['Cybersecurity Fresher', 'VAPT Learner', 'SOC Aspirant'],
-  tagline: 'I learn how systems break, so I can help protect them.',
+    'I am a cybersecurity fresher from Maharashtra, India. I completed the Certified Cyber Security Expert course in April 2026 and practise on TryHackMe, CTF platforms and PortSwigger labs. I also have a web designing diploma, so I understand how websites are built. I am available immediately for entry-level IT support and cybersecurity roles.',
+  roles: [focus[0]],
+  tagline: focus[1],
   heroStats: [
-    { value: 'NSE 1-2', label: 'Fortinet' },
+    { value: 'Fortinet', label: 'Cybersecurity 3.0' },
     { value: 'CCSE', label: 'Completed' },
-    { value: 'Open', label: 'To Work' },
+    { value: 'Open', label: 'Immediate start' },
   ],
   projectsNote: 'All testing was done only in legal, isolated lab environments.',
 } as const
@@ -28,7 +33,7 @@ export interface SkillCategory {
 }
 
 export const skills: SkillCategory[] = [
-  { title: 'OS and Networking', items: ['Kali Linux', 'TCP/IP', 'Ports'] },
+  { title: 'OS and Networking', items: ['Windows', 'Ubuntu', 'Kali Linux', 'TCP/IP', 'DNS', 'SMB'] },
   {
     title: 'Reconnaissance',
     items: ['Nmap', 'Subfinder', 'Amass', 'Gobuster', 'Dirb'],
@@ -130,7 +135,7 @@ export const certificates: CertificateItem[] = [
     date: 'April 2026',
   },
   {
-    title: 'Fortinet NSE 1 and NSE 2',
+    title: 'Getting Started in Cybersecurity 3.0', org: 'Fortinet Training Institute', date: 'May 2026',
   },
   {
     title: 'Advance Diploma in Web Designing',
@@ -169,7 +174,7 @@ export const journey: JourneyItem[] = [
     detail: 'Nixsecura Services',
   },
   {
-    period: 'December 2026 onwards',
+    period: 'December 2026',
     title: 'Deloitte Cyber Job Simulation',
     detail: 'Deloitte via Forage · labs and CTF practice',
     badge: 'Simulation — not work experience',

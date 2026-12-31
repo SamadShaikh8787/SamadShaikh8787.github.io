@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import Loader from './components/Loader'
+import Hiring from './Hiring'
+import { useEffect, useRef } from 'react'
 import Navbar from './components/Navbar'
 import SocialRail from './components/SocialRail'
 import Hero from './components/Hero'
@@ -11,37 +11,11 @@ import Journey from './components/Journey'
 import Contact from './components/Contact'
 import { profile } from './data/profile'
 
-const LOADER_SEEN_KEY = 'samad-portfolio-loader-seen'
 
 export default function App() {
   const progressRef = useRef<HTMLDivElement>(null)
-  const [loading, setLoading] = useState<boolean>(() => {
-    try {
-      return sessionStorage.getItem(LOADER_SEEN_KEY) !== '1'
-    } catch {
-      return true
-    }
-  })
-
-  const finishLoading = useCallback(() => {
-    try {
-      sessionStorage.setItem(LOADER_SEEN_KEY, '1')
-    } catch {
-      // storage unavailable — loader sirf is visit par skip nahi hoga, koi error nahi
-    }
-    setLoading(false)
-  }, [])
-
-  useEffect(() => {
-    document.body.style.overflow = loading ? 'hidden' : ''
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [loading])
-
   // Scroll progress bar (upar wali patli green line) — scroll ke saath badhti hai
   useEffect(() => {
-    if (loading) return undefined
     const onScroll = () => {
       const el = progressRef.current
       if (!el) return
@@ -56,11 +30,9 @@ export default function App() {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
-  }, [loading])
+  }, [])
 
-  if (loading) {
-    return <Loader onDone={finishLoading} />
-  }
+
 
   return (
     <div className="relative min-h-screen font-body text-ink antialiased">
@@ -101,6 +73,7 @@ export default function App() {
         <SocialRail />
         <main>
           <Hero />
+          <Hiring />
           <ToolsStrip />
           <About />
           <Skills />

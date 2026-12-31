@@ -1,0 +1,38 @@
+{
+  "overview": [
+    "IT Support & Cybersecurity",
+    "I troubleshoot Windows and Linux systems and document security findings in isolated labs. My training includes 100+ hours of network and application security practice.",
+    "Windows, Ubuntu, TCP/IP, DNS, Wireshark, Kali Linux, Burp Suite",
+    "Windows startup diagnosis",
+    "I used the boot menu and disk inventory to distinguish a missing USB boot option from an SSD detection problem. The installer could see the NVMe drive even when the USB was missing from the boot menu.",
+    "Windows SMB lab",
+    "I documented how an outdated Windows 7 lab system exposed a critical SMB risk. My report separates the observed impact from recommendations for patching and access restrictions."
+  ],
+  "it-support": [
+    "Desktop Support Engineer",
+    "I use Windows and Ubuntu tools to narrow down boot, device and connectivity problems. I document what I tested and what the next technician should check.",
+    "Windows, Ubuntu, UEFI, storage diagnostics, TCP/IP, DNS, device troubleshooting",
+    "USB missing from the boot menu",
+    "In my home lab, Windows Setup listed the NVMe disk. I checked UEFI boot options and installer files separately. A missing boot entry alone did not mean the SSD had failed.",
+    "Microphone input distortion",
+    "I compared the built-in microphone with Bluetooth audio sources in PipeWire. I checked input level and the active device, then verified that I could record voice."
+  ],
+  "soc": [
+    "SOC Analyst L1",
+    "I am training for first-line security monitoring. I use lab findings to practice separating confirmed events from assumptions and writing clear escalation notes.",
+    "Wireshark, TShark, TCPDump, Snort, Suricata, TCP/IP, DNS, SMB",
+    "Windows SMB incident review",
+    "In an isolated Windows 7 lab, I documented the impact of MS17-010. In a handoff I would record the host, time, observed privileges and patch status before recommending containment.",
+    "Web alert triage",
+    "I reviewed a test response that returned HTTP 200. With no reflected input or browser execution observed, I recorded the evidence as insufficient to confirm a script injection."
+  ],
+  "vapt": [
+    "VAPT Intern / Trainee",
+    "I assess intentionally vulnerable lab systems and document findings, impact and recommended fixes. I completed all three flags in the Mr. Robot challenge.",
+    "OWASP Top 10, Burp Suite, Kali Linux, Nmap, Nessus, HTTP, Linux permissions",
+    "Mr. Robot CTF",
+    "I captured all three flags in the TryHackMe lab. I documented how an exposed web resource and excessive file privileges contributed to the final impact.",
+    "DC-1 and DC-2",
+    "I completed both virtual machines and identified CMS and Linux permission weaknesses. My remediation notes cover software updates and limiting elevated privileges."
+  ]
+}

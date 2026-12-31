@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import DecryptedText from './react-bits/DecryptedText'
-import RotatingText from './react-bits/RotatingText'
-import { profile } from '../data/profile'
+import { profile, role, roles } from '../data/profile'
 
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(false)
@@ -64,7 +63,10 @@ export default function Hero() {
       />
 
       <div className="relative mx-auto w-full max-w-[1100px] px-5 pb-16 pt-16 sm:px-6 lg:pb-20 lg:pt-24">
-        <p className="font-mono text-sm text-accent sm:text-base">Hello! I&apos;m</p>
+        <nav aria-label="Choose a job profile" className="flex flex-wrap gap-2">
+          {Object.entries(roles).map(([key,item]) => <a key={key} href={key==='overview'?'/':'/'+key+'/'} aria-current={key===role?'page':undefined} className={'rounded-full border px-4 py-2 text-sm '+(role===key?'border-accent bg-accent text-bg':'border-border bg-surface hover:border-accent')}>{key==='overview'?'Overview':item[0]}</a>)}
+        </nav>
+        <p className="mt-8 text-sm font-semibold text-accent">Available immediately · Full-time or internship</p>
 
         {reduced ? (
           <h1 className="mt-3 font-display text-5xl font-bold leading-[1.05] sm:text-7xl">
@@ -86,20 +88,8 @@ export default function Hero() {
         )}
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <span className="text-lg text-muted">A</span>
-          {reduced ? (
-            <span className="rounded-xl border border-accent/40 bg-surface px-4 py-2 font-display text-lg font-semibold text-accent sm:text-xl">
-              {profile.roles[0]}
-            </span>
-          ) : (
-            <RotatingText
-              texts={[...profile.roles]}
-              rotationInterval={2400}
-              splitBy="characters"
-              mainClassName="inline-flex overflow-hidden rounded-xl border border-accent/40 bg-surface px-4 py-2 font-display text-lg font-semibold text-accent sm:text-xl"
-            />
-          )}
-        </div>
+          <span className="font-display text-2xl font-semibold text-accent">{profile.headline}</span></div>
+        <p className="mt-3 text-sm">Open to relocation · Pune, Mumbai &amp; Aurangabad</p>
 
         <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
           {profile.tagline}
@@ -107,19 +97,20 @@ export default function Hero() {
 
         <div className="mt-8 flex flex-wrap gap-3">
           <a
-            href="#work"
+            href={'/Samad-Shaikh-'+role+'.pdf'} download data-resume={role}
             className="rounded-xl bg-accent px-6 py-3 font-semibold text-bg transition hover:-translate-y-0.5 hover:brightness-110"
           >
-            View Projects
+            Download résumé (PDF)
           </a>
           <a
-            href="#contact"
+            href="#enquiry"
             className="rounded-xl border border-border bg-surface px-6 py-3 font-semibold text-ink transition hover:-translate-y-0.5 hover:border-accent/60"
           >
-            Get in Touch
+            Discuss a role
           </a>
         </div>
 
+        <div className="mt-5 flex flex-wrap gap-5 text-sm text-accent"><a href="#evidence">View case studies ↓</a><a href={profile.links.linkedin}>LinkedIn ↗</a><a href="/intro.mp4">Watch 15-second introduction ↗</a></div>
         <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border lg:grid-cols-4">
           {[{value: stats.completedRoomsNumber, label: 'TryHackMe rooms completed'}, ...profile.heroStats].map((stat) => (
             <div key={stat.label} className="bg-surface px-5 py-5">
