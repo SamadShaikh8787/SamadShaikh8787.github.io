@@ -3,6 +3,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -25,6 +27,30 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Refresh public TryHackMe stats and featured rooms
+        run: |
+          python3 - <<'PY'
+          import json, re, html, urllib.request, pathlib
+          base = 'https://tryhackme.com'
+          def read(path):
+              with urllib.request.urlopen(base + path, timeout=15) as response:
+                  return response.read().decode()
+          try:
+              d = json.loads(read('/api/v2/public-profile?username=TheWhiteHunter'))['data']
+              assert d['username'] == 'TheWhiteHunter' and not d['isPrivateProfile']
+              out = {k:d[k] for k in ['completedRoomsNumber','rank','badgesNumber','streak']}
+              out['updated'] = __import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat()
+              try:
+                  page = read('/p/TheWhiteHunter')
+                  rooms = {}
+                  for code, body in re.findall(r'href="/room/([\w-]+)"[^>]*>(.*?)</a>',page,re.S):
+                      title = html.unescape(re.sub('<[^>]+>', '', body)).strip()
+                      if title and len(title)<100: rooms[code] = title
+                  if rooms: out['rooms'] = list(rooms.items())[:6]
+              except Exception as e: print('::warning::Room list unavailable',e)
+              pathlib.Path('dist/tryhackme.json').write_text(json.dumps(out))
+          except Exception as e: print('::warning::Using profile fallback',e)
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
