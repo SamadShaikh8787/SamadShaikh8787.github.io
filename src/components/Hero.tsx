@@ -150,10 +150,10 @@ export default function Hero() {
               <a key={code} className="text-accent hover:underline" href={'https://tryhackme.com/room/' + code}>{title} ↗</a>
             ))}
           </div>
-          <a href={profile.links.tryhackme}>
-            <img loading="lazy" className="mt-4 max-w-full" alt="TheWhiteHunter on TryHackMe"
-              src="https://tryhackme-badges.s3.amazonaws.com/TheWhiteHunter.png"
-              onError={event => { event.currentTarget.hidden = true }} />
+          <a href={profile.links.tryhackme} className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-xl border border-border bg-bg px-4 py-2 font-mono text-xs hover:border-accent">
+            <span className="font-bold text-accent">THM</span>
+            <span>TheWhiteHunter</span>
+            <span className="text-muted">· {stats.completedRoomsNumber} rooms · {stats.rank} ↗</span>
           </a>
         </div>
 
