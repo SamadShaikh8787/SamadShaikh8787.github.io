@@ -26,6 +26,11 @@ for key,r in roles.items():
     folder.mkdir(exist_ok=True)
     html=re.sub('<title>.*?</title>', '<title>'+name+' | '+r[0].replace('&','&amp;')+'</title>',template)
     html=re.sub('name="description"\\s+content="[^"]+"','name="description" content="'+r[1]+'"',html)
+    import html as markup
+    for tag,value in [('title',name+' | '+r[0]),('description',r[1]),('url',url)]:
+        html=re.sub(r'((?:og|twitter):'+tag+r'"\s+content=")[^"]+"',lambda m:m[1]+markup.escape(value)+'"',html)
+    schema={'@context':'https://schema.org','@type':'ProfilePage','url':url,'mainEntity':{'@type':'Person','name':name,'url':site,'sameAs':[linkedin,'https://github.com/SamadShaikh8787']}}
+    html=html.replace('</head>','<link rel="canonical" href="'+url+'"><script type="application/ld+json">'+json.dumps(schema)+'</script></head>')
     (folder/'index.html').write_text(html)
     qrcode.make(url).save(out/(key+'.png'))
     for i in [-1,0,1]:
@@ -108,3 +113,6 @@ for i,(title,body) in enumerate([(name,'I am looking for my first role in IT sup
         d.multiline_text((84,y),txt,font=ImageFont.truetype(font+('-Bold' if y==242 else '')+'.ttf',size),fill='#3ddc97' if size==24 else '#ffffff',spacing=14)
     im.save('/tmp/intro%d.png'%i)
 subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(),'-loglevel','error','-framerate','1/5','-start_number','0','-i','/tmp/intro%d.png','-r','24','-t','15','-pix_fmt','yuv420p','-movflags','+faststart',str(out/'intro.mp4')],check=True)
+
+(out/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+site+'sitemap.xml\n')
+(out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+site+('' if k=='overview' else k+'/')+'</loc></url>' for k in roles)+'</urlset>')

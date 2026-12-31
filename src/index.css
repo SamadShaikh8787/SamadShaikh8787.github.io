@@ -77,3 +77,9 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+html.light{--color-bg:#f2f7f6;--color-ink:#132b37;--color-surface:#fff;--color-muted:#42596a;--color-border:#bbd1ce;--color-accent:#006348;--color-accent-2:#085b81;color-scheme:light}
+html.light img[src="/hero-banner.jpg"]{opacity:.09}
+html.light #root .fixed.inset-0>div{background:transparent}
+#lab button{cursor:pointer}
+#lab input,#lab textarea{min-width:0}

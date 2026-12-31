@@ -1,3 +1,4 @@
+import Lab from './Lab'
 import Hiring from './Hiring'
 import { useEffect, useRef } from 'react'
 import Navbar from './components/Navbar'
@@ -13,6 +14,7 @@ import { profile } from './data/profile'
 
 
 export default function App() {
+  useEffect(()=>{if(['#ask','#lab','#evidence','#enquiry'].includes(location.hash)) document.getElementById(location.hash.slice(1))?.scrollIntoView()},[])
   const progressRef = useRef<HTMLDivElement>(null)
   // Scroll progress bar (upar wali patli green line) — scroll ke saath badhti hai
   useEffect(() => {
@@ -74,6 +76,7 @@ export default function App() {
         <main>
           <Hero />
           <Hiring />
+          <Lab />
           <ToolsStrip />
           <About />
           <Skills />

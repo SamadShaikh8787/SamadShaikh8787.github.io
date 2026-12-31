@@ -17,6 +17,8 @@ function usePrefersReducedMotion() {
 const featured = [['mrrobot','Mr Robot CTF'], ['dvwa','DVWA'], ['redteamfundamentals','Red Team Fundamentals']]
 
 export default function Hero() {
+  const [light,toggle]=useState(()=>{try{return localStorage.getItem('theme')==='light'}catch{return false}})
+  useEffect(()=>{document.documentElement.classList.toggle('light',light);try{localStorage.setItem('theme',light?'light':'dark')}catch{}},[light])
   const [stats, setStats] = useState({
     completedRoomsNumber: 13, rank: 'Top 35%', badgesNumber: 2, streak: 1,
     updated: '2026-12-31', rooms: featured,
@@ -65,7 +67,7 @@ export default function Hero() {
       <div className="relative mx-auto w-full max-w-[1100px] px-5 pb-16 pt-16 sm:px-6 lg:pb-20 lg:pt-24">
         <nav aria-label="Choose a job profile" className="flex flex-wrap gap-2">
           {Object.entries(roles).map(([key,item]) => <a key={key} href={key==='overview'?'/':'/'+key+'/'} aria-current={key===role?'page':undefined} className={'rounded-full border px-4 py-2 text-sm '+(role===key?'border-accent bg-accent text-bg':'border-border bg-surface hover:border-accent')}>{key==='overview'?'Overview':item[0]}</a>)}
-        </nav>
+        <button className="rounded-full border border-border bg-surface px-4 py-2 text-sm" onClick={()=>toggle(!light)}>{light?'Dark':'Light'} mode</button></nav>
         <p className="mt-8 text-sm font-semibold text-accent">Available immediately · Full-time or internship</p>
 
         {reduced ? (
@@ -110,7 +112,7 @@ export default function Hero() {
           </a>
         </div>
 
-        <div className="mt-5 flex flex-wrap gap-5 text-sm text-accent"><a href="#evidence">View case studies ↓</a><a href={profile.links.linkedin}>LinkedIn ↗</a><a href="/intro.mp4">Watch 15-second introduction ↗</a></div>
+        <div className="mt-5 flex flex-wrap gap-5 text-sm text-accent"><a href="#lab">Try the lab ↓</a><a href="#ask">Ask about Samad ↓</a><a href="https://calendly.com/samad_shaikh/30min">Book 30 minutes ↗</a><a href="#evidence">View case studies ↓</a><a href={profile.links.linkedin}>LinkedIn ↗</a><a href="/intro.mp4">Watch 15-second introduction ↗</a></div>
         <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border lg:grid-cols-4">
           {[{value: stats.completedRoomsNumber, label: 'TryHackMe rooms completed'}, ...profile.heroStats].map((stat) => (
             <div key={stat.label} className="bg-surface px-5 py-5">
