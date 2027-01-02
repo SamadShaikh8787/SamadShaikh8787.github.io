@@ -33,6 +33,12 @@ function ProjectCard({
         </span>
       </button>
 
+      {project.demo && (
+        <div className="flex gap-6 border-t border-border px-6 py-4 text-sm font-semibold text-accent sm:px-8">
+          <a href={project.demo}>Open demo →</a>
+          <a href="https://github.com/SamadShaikh8787/SamadShaikh8787.github.io/tree/main/public/exercise-labs">GitHub source</a>
+        </div>
+      )}
       {expanded && (
         <div id={panelId} className="border-t border-border px-6 py-6 sm:px-8">
           <p className="leading-relaxed text-muted">{project.description}</p>

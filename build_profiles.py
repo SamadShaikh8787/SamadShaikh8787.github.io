@@ -63,6 +63,11 @@ for key,r in roles.items():
             heading('Selected projects and personal labs')
             for j in [3,5]:
                 row(r[j],12,True,gap=2);row(r[j+1])
+            if key in ('overview','vapt'):
+                row('Alert Replay | JavaScript',12,True,'#006756',gap=2,href=site+'exercise-labs/#replay')
+                row('Matched synthetic exercise steps to alerts by host, signal and time without reusing alerts.',10)
+                row('Scope Review | JavaScript',12,True,'#006756',gap=2,href=site+'exercise-labs/#scope')
+                row('Checked exercise plans against scope, exclusions, time limits and stop conditions.',10)
             heading('Training and certificates')
             row('Deloitte Cyber Job Simulation via Forage | December 2026')
             row('Getting Started in Cybersecurity 3.0 | Fortinet Training Institute | May 2026')

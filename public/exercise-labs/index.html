@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exercise labs | Samad Matin Shaikh</title>
+<style>
+*{box-sizing:border-box}body{background:#091019;color:#edf5ff;font:16px/1.5 system-ui;margin:auto;max-width:980px;padding:4vh 5vw 8vh}
+a{color:#83ebd1;text-decoration:none}a:hover{text-decoration:underline}
+nav,header,footer,.controls{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav{font:14px monospace;margin-bottom:40px}header{justify-content:start}
+button,summary{font:600 15px system-ui;cursor:pointer}button{border:1px solid #395266;background:#121f2c;color:inherit;padding:10px 16px;border-radius:8px}
+button[aria-pressed=true]{background:#87f3d0;color:#062921}
+h1{font-size:clamp(36px,6vw,60px);letter-spacing:-.05em;margin:24px 0 0;line-height:1.1}
+p,small{color:#abbfd1}p{max-width:660px}section,details{background:#101d2b;border:1px solid #293f51;border-radius:14px;padding:20px;margin:22px 0}
+strong{font-size:26px;letter-spacing:-.03em}input{accent-color:#6cf0c2;vertical-align:middle}
+#bar{height:8px;background:#304458;border-radius:8px;overflow:hidden;margin:18px 0}
+#fill{background:#73e7c1;height:100%;transition:width .25s}
+article{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #293f51;padding:14px 0;overflow-wrap:anywhere}
+article div+div{text-align:right}small{display:block}b{color:#88eccb}.warn,#error{color:#ffc389}
+textarea{background:#07101b;color:#bcdbf2;border:1px solid #395266;width:100%;height:320px;padding:12px;font:14px/1.5 monospace}
+#extra{overflow-wrap:anywhere}footer{font-size:14px}
+</style>
+<nav><a href="/#work">← Samad Matin Shaikh</a><span>RED TEAM / EXERCISE LABS</span></nav>
+<header><button id="replay">01 · Alert Replay</button><button id="scope">02 · Scope Review</button></header>
+<h1></h1><p id="intro"></p>
+<section>
+<div class="controls"><strong id="score" aria-live="polite"></strong>
+<label id="range">Window <input type="range" min="0" max="120" value="30"> <output></output></label>
+<label id="stop"><input type="checkbox"> Exercise stopped</label></div>
+<div id="bar"><div id="fill"></div></div>
+<div id="results"></div><small id="extra"></small>
+</section>
+<details><summary>Edit exercise data</summary>
+<p>Use synthetic JSON only. Times are seconds from the start. Changes run locally as you type.</p>
+<textarea aria-label="Exercise JSON" spellcheck="false"></textarea>
+<p id="error" role="alert"></p><button id="reset">Reset sample</button></details>
+<footer><a id="source" href="#">View source on GitHub ↗</a><button id="save">Download JSON report ↓</button></footer>
+<script type="module">
+import {sample as events,replay} from './replay.js'
+import {sample as rules,review} from './scope.js'
+const $ = s=>document.querySelector(s)
+const data = [events,rules].map(x=>JSON.stringify(x,null,2))
+let mode,report
+const slider=$('#range input'), stop=$('#stop input'), editor=$('textarea')
+function render(){
+  $('#results').replaceChildren()
+  $('#error').textContent=$('#extra').textContent=''
+  $('output').textContent=slider.value+'s'
+  $('#save').disabled=true
+  $('#fill').style.width='0%'
+  try{
+    const input=JSON.parse(editor.value)
+    const result=mode ? review(input,stop.checked) : replay(input,+slider.value)
+    report={project:mode?'Scope Review':'Alert Replay',input,result}
+    $('#score').textContent=result.passed+' / '+result.rows.length+(mode?' in scope':' matched')
+    $('#fill').style.width=100*result.passed/result.rows.length+'%'
+    for(const r of result.rows){
+      const row=document.createElement('article')
+      for(const [title,detail] of [[r.id+' · '+r.label,r.detail],[r.status,r.evidence]]){
+        const cell=document.createElement('div'), main=document.createElement('b'), sub=document.createElement('small')
+        main.textContent=title
+        if(!row.childElementCount) main.style.color='inherit'
+        else if(['Gap','Hold'].includes(title)) main.className='warn'
+        sub.textContent=detail
+        cell.append(main,sub);row.append(cell)
+      }
+      $('#results').append(row)
+    }
+    $('#extra').textContent=mode ? 'Policy window: '+input.policy.start+'s to '+input.policy.end+'s (end excluded). A match does not grant authorization.' :
+      'Unused alerts: '+(result.unmatched.join(', ')||'none')+'. A gap means no match within this window.'
+    $('#save').disabled=false
+  }catch(e){$('#score').textContent='Check input';$('#error').textContent=e.message}
+}
+function select(){
+  mode=Number(location.hash==='#scope')
+  for(const [i,id] of ['replay','scope'].entries()){
+    $('#'+id).setAttribute('aria-pressed',String(i===mode))
+    $('#'+id).onclick=()=>location.hash=id
+  }
+  $('#range').hidden=!!mode;$('#stop').hidden=!mode
+  $('h1').textContent=mode?'Scope Review':'Alert Replay'
+  $('#intro').textContent=mode?'Check a synthetic exercise plan against the rules of engagement. Exclusions override the asset list. Declare a stop to put every activity on hold.':'Compare a synthetic exercise timeline with detection alerts. Each step takes the earliest unused alert with the same host and signal inside the time window.'
+  $('#source').href='https://github.com/SamadShaikh8787/SamadShaikh8787.github.io/tree/main/public/exercise-labs'
+  editor.value=data[mode];render()
+}
+editor.oninput=()=>{data[mode]=editor.value;render()}
+slider.oninput=stop.onchange=render
+$('#reset').onclick=()=>{editor.value=JSON.stringify(mode?rules:events,null,2);if(mode)stop.checked=false;else slider.value=30;editor.oninput()}
+$('#save').onclick=()=>{
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}))
+  a.download=mode?'scope-review.json':'alert-replay.json';a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+window.onhashchange=select
+select()
+</script>
+</html>

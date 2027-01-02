@@ -79,6 +79,7 @@ export const tools: string[] = [
 ]
 
 export interface LabProject {
+  demo?: string
   title: string
   description: string
   defenceLabel: string
@@ -86,6 +87,20 @@ export interface LabProject {
 }
 
 export const projects: LabProject[] = [
+  {
+    title: 'Alert Replay',
+    demo: '/exercise-labs/#replay',
+    description: 'I built a JavaScript tool to match synthetic red team exercise steps to alerts by host, signal and elapsed time.',
+    defenceLabel: 'Detection validation',
+    defence: 'At 30 seconds, two of four steps match. At 44 seconds, a third matches. The remaining alert belongs to a different host.',
+  },
+  {
+    title: 'Scope Review',
+    demo: '/exercise-labs/#scope',
+    description: 'I built a rules-of-engagement checker for simulated red team activities with per-item reasons and JSON reports.',
+    defenceLabel: 'Exercise safety',
+    defence: 'The sample flags an excluded asset, an expired window and a mismatched ticket. A stop puts the entire plan on hold.',
+  },
   {
     title: 'EternalBlue (MS17-010)',
     description:
